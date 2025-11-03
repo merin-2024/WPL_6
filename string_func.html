@@ -1,0 +1,45 @@
+<html>
+<head>
+  <title>String Functions</title>
+</head>
+<body bgcolor="lightgreen">
+  <center>
+    <h1><u>String Functions</u></h1>
+    <h3>Enter two strings:</h3>
+    <input type="text" id="str1" placeholder="First string"><br><br>
+    <input type="text" id="str2" placeholder="Second string"><br><br>
+    <button onclick="performStringFunctions()">Show String Functions</button>
+    <p id="output"></p>
+  </center>
+
+  <script>
+    function performStringFunctions() {
+      const s1 = document.getElementById("str1").value;
+      const s2 = document.getElementById("str2").value;
+
+      let output = "";
+
+      // 1. Length
+      output += "<b>Length of String 1:</b> " + s1.length + "<br>";
+      output += "<b>Length of String 2:</b> " + s2.length + "<br><br>";
+
+      // 2. To Uppercase
+      output += "<b>Uppercase (String 1):</b> " + s1.toUpperCase() + "<br><br>";
+
+      // 3. To Lowercase
+      output += "<b>Lowercase (String 2):</b> " + s2.toLowerCase() + "<br><br>";
+
+      // 4. Concatenate
+      output += "<b>Concatenation:</b> " + s1.concat(" ", s2) + "<br><br>";
+
+      // 5. Slice
+      output += "<b>Slice (first 5 chars of String 1):</b> " + s1.slice(0, 5) + "<br><br>";
+
+      // 6. Replace
+      output += "<b>Replace 'a' with '@' (String 2):</b> " + s2.replace(/a/g, "@") + "<br><br>";
+
+      document.getElementById("output").innerHTML = output;
+    }
+  </script>
+</body>
+</html>

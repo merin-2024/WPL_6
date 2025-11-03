@@ -1,0 +1,46 @@
+<html>
+<head>
+  <title>Math Functions</title>
+</head>
+<body bgcolor="lightblue">
+  <center>
+    <h1><u>Math Functions</u></h1>
+    <h3>Enter numbers separated by commas:</h3>
+    <input type="text" id="numbers" placeholder="Example: 2, -3, 4.5, 0">
+    <br><br>
+    <button onclick="performMathFunctions()">Show Math Functions</button>
+    <p id="output"></p>
+  </center>
+
+  <script>
+    function performMathFunctions() {
+      const input = document.getElementById("numbers").value;
+      const nums = input.split(",").map(n => parseFloat(n));
+
+      let output = "";
+
+      // 1. Round
+      output += "<b>Round:</b> " + nums.map(n => Math.round(n)).join(", ") + "<br><br>";
+
+      // 2. Absolute value
+      output += "<b>Absolute:</b> " + nums.map(n => Math.abs(n)).join(", ") + "<br><br>";
+
+      // 3. Power
+      const exp = 2;
+      output += "<b>Power (n²):</b> " + nums.map(n => Math.pow(n, exp)).join(", ") + "<br><br>";
+
+      // 4. Square Root
+      output += "<b>Square Root:</b> " + nums.map(n => Math.sqrt(Math.abs(n))).join(", ") + "<br><br>";
+
+      // 5. Minimum and Maximum
+      output += "<b>Minimum:</b> " + Math.min(...nums) + "<br>";
+      output += "<b>Maximum:</b> " + Math.max(...nums) + "<br><br>";
+
+      // 6. Random
+      output += "<b>Random number (0–1):</b> " + Math.random() + "<br><br>";
+
+      document.getElementById("output").innerHTML = output;
+    }
+  </script>
+</body>
+</html>
